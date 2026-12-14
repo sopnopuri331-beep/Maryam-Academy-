@@ -1,0 +1,100 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Role-based user account record for Super Admin, Admin, Female Teacher, and Student.",
+      "type": "object",
+      "properties": {
+        "fullName": { "type": "string", "description": "Full display name of the user" },
+        "email": { "type": "string", "format": "email", "description": "Account email address" },
+        "phone": { "type": "string", "description": "Optional WhatsApp or phone number" },
+        "role": {
+          "type": "string",
+          "enum": ["super_admin", "admin", "female_teacher", "student"],
+          "description": "Assigned role key"
+        },
+        "isActive": { "type": "boolean", "description": "Whether the account is active" },
+        "assignedBatch": { "type": "string", "description": "Optional assigned academy batch" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update" }
+      },
+      "required": ["fullName", "email", "role", "isActive", "createdAt"]
+    },
+    "CourseRecord": {
+      "title": "CourseRecord",
+      "description": "Publicly browsable Quran academy course catalog item.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "titleBn": { "type": "string" },
+        "category": { "type": "string" },
+        "teacherUid": { "type": "string" },
+        "teacherName": { "type": "string" },
+        "schedule": { "type": "string" },
+        "monthlyFee": { "type": "string" },
+        "active": { "type": "boolean" }
+      },
+      "required": ["title", "category", "teacherName", "active"]
+    },
+    "NoticeRecord": {
+      "title": "NoticeRecord",
+      "description": "Public academy notice and announcement.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "category": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "message", "category", "createdAt"]
+    },
+    "AdmissionApplication": {
+      "title": "AdmissionApplication",
+      "description": "Student admission application submitted by an authenticated applicant.",
+      "type": "object",
+      "properties": {
+        "studentName": { "type": "string" },
+        "studentAge": { "type": "integer" },
+        "guardianName": { "type": "string" },
+        "phone": { "type": "string" },
+        "courseTitle": { "type": "string" },
+        "batchTiming": { "type": "string" },
+        "genderCategory": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "submittedByUid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "studentName",
+        "studentAge",
+        "guardianName",
+        "phone",
+        "courseTitle",
+        "batchTiming",
+        "genderCategory",
+        "status",
+        "submittedByUid",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profiles and role records keyed by Firebase Auth UID."
+    },
+    "/courses/{courseId}": {
+      "schema": { "$ref": "#/entities/CourseRecord" },
+      "description": "Quran academy courses catalog."
+    },
+    "/notices/{noticeId}": {
+      "schema": { "$ref": "#/entities/NoticeRecord" },
+      "description": "Academy announcements and class updates."
+    },
+    "/admissions/{admissionId}": {
+      "schema": { "$ref": "#/entities/AdmissionApplication" },
+      "description": "Authenticated student admission applications."
+    }
+  }
+}

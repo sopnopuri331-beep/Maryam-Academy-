@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_name">মরিয়ম আদর্শ একাডেমি</string>
+    <string name="academy_name_bn">মরিয়ম আদর্শ একাডেমি</string>
+    <string name="academy_name_en">MARYAM ADORSO ACADEMY</string>
+    <string name="academy_tagline">Illuminating Hearts with the Noble Quran</string>
+    <string name="academy_tagline_bn">কুরআনের আলোয় আলোকিত জীবন গড়ার অনন্য শিক্ষাঙ্গন</string>
+    <string name="cd_academy_logo">Maryam Adorso Academy open Quran logo</string>
+    <string name="cd_quran_hero">Open Quran and Islamic floral illustration</string>
+    <string name="cd_floral_banner">Islamic floral illumination border</string>
+    <string name="cd_student_avatar">Student reading Quran avatar</string>
+    <string name="cd_back">Navigate back</string>
+    <string name="cd_notifications">Notifications</string>
+    <string name="cd_menu_search">Search courses</string>
+</resources>

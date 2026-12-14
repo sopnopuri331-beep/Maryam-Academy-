@@ -1,0 +1,6 @@
+{
+  "name": "মরিয়ম আদর্শ একাডেমি",
+  "description": "MARYAM ADORSO ACADEMY — Colorful Quran & Islamic education management Android application.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
